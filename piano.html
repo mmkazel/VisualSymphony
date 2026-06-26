@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create | Visual Symphony</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="nav">
+  <a class="logo" href="index.html" aria-label="Visual Symphony home">
+    <span class="logo-mark">♪</span>
+    <span>Visual Symphony</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a class="active" href="piano.html">Create</a>
+    <a href="how.html">How It Works</a>
+    <a href="gallery.html">Color Library</a>
+    <a href="about.html">About</a>
+  </div>
+</div>
+
+<main>
+  <section class="panel create-header">
+    <div class="create-title-wrap">
+      <p class="eyebrow">Your visual studio</p>
+      <h1 class="page-title">Create your symphony.</h1>
+      <p>Tap the keys, layer the colors, and save the moments you want to keep. There is no wrong way to play.</p>
+    </div>
+
+    <div class="action-row">
+      <button class="button button-alt" onclick="clearArt()">New Canvas</button>
+      <button class="button" onclick="saveArtwork()">Save Artwork</button>
+      <button class="button button-gold" onclick="playExample()">Play Ode to Joy</button>
+      <button class="button button-ghost" onclick="downloadArtwork()">Download PNG</button>
+    </div>
+
+    <p class="saved-message" id="savedMessage" aria-live="polite"></p>
+  </section>
+
+  <section class="panel note-info note-status-bar">
+    <div class="color-dot" id="colorDot"></div>
+    <div class="note-status-copy">
+      <p class="eyebrow">Now playing</p>
+      <div class="note-status-line">
+        <h2 id="noteTitle">Press a note</h2>
+        <p id="noteText">Each key has its own color mood. Play a few notes and let the canvas build itself.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="canvas-shell">
+    <div class="canvas-topline">
+      <span class="canvas-dot"></span>
+      <span>LIVE CANVAS</span>
+      <span id="blobCount">0 marks</span>
+    </div>
+    <section class="art-box" id="artBox" aria-label="Your visual symphony canvas">
+      <div class="canvas-empty" id="canvasEmpty">
+        <span>♪</span>
+        <p>Your colors will collect here.</p>
+      </div>
+    </section>
+  </section>
+
+  <section class="piano-wrap">
+    <p class="piano-label">Tap a key to paint with sound</p>
+    <section class="piano" aria-label="One octave piano keyboard">
+      <button class="key c-key" onclick="playNote('C')"><span>C</span><small>coral</small></button>
+      <button class="key d-key" onclick="playNote('D')"><span>D</span><small>aqua</small></button>
+      <button class="key e-key" onclick="playNote('E')"><span>E</span><small>mint</small></button>
+      <button class="key f-key" onclick="playNote('F')"><span>F</span><small>red</small></button>
+      <button class="key g-key" onclick="playNote('G')"><span>G</span><small>violet</small></button>
+      <button class="key a-key" onclick="playNote('A')"><span>A</span><small>teal</small></button>
+      <button class="key b-key" onclick="playNote('B')"><span>B</span><small>gold</small></button>
+      <button class="key c2-key" onclick="playNote('C2')"><span>C</span><small>high</small></button>
+    </section>
+  </section>
+
+  <section class="panel saved-gallery-section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Your collection</p>
+        <h2>Saved artwork gallery</h2>
+        <p>Your saved symphonies live right here under the piano.</p>
+      </div>
+      <button class="button button-ghost small-button" onclick="clearSavedGallery()">Clear Gallery</button>
+    </div>
+
+    <section class="card-grid saved-grid" id="savedGallery"></section>
+  </section>
+</main>
+
+<footer>
+  <span>Visual Symphony</span>
+  <span>Made for curious people who like to press buttons.</span>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
